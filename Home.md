@@ -1,3 +1,5 @@
+
+
 To allow for more secure GitOps practices, secrets should never be stored in Git. Presently there’s various solutions which include External Secrets, Bitnami and for me, the most requested secrets manager recently has been HashiCorp Vault. The end goal is simple. Secrets stored in Vault which are able to be retrieved by OpenShift and injected in OpenShift. 
 
 
@@ -47,7 +49,7 @@ We will quickly walk through configuring Vault. This demo is done at the pod lev
 * Create a policy for the secret(s)
 * Create an authentication role
 
-**Enable Kubernetes Auth
+**Enable Kubernetes Auth**
 ```
 [pmo@pmo-rhel ~]$ oc rsh vault-0
 # vault auth enable kubernetes
