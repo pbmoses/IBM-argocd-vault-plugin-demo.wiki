@@ -1,5 +1,3 @@
-
-
 To allow for more secure GitOps practices, secrets should never be stored in Git. Presently there’s various solutions to cover secret injection into OpenShift which include External Secrets, Bitnami  and what I've seen request often, HashiCorp Vault. The end goal is simple. Secrets stored in Vault which are able to be retrieved by OpenShift and injected in OpenShift. A how to and the toole reuired are laid out below. 
 
 ## Required
