@@ -11,6 +11,7 @@ https://developers.redhat.com/products/codeready-containers/overview
 **ArgoCD**
 
 For this demonstration, I am utilizing the OpenShift Operator Hub provided GitOps operator, which includes an implementation of ArgoCD. Also for this demonstration, I have built a custom repo-server image, a critical part of the ArgoCD stack, which will include the ArgoCD Vault Plugin. 
+
 https://github.com/redhat-developer/gitops-operator
 
 **An implementation of Hashicorp Vault**
@@ -19,6 +20,7 @@ A full enterprise demo is out of the scope of this demo, I will utilize an dev/e
 **The IBM ArgoCD-Vault plugin** 
 
 We will use the Kubernetes authentication method for this demo. 
+
 https://github.com/IBM/argocd-vault-plugin
 
 **Podman**
