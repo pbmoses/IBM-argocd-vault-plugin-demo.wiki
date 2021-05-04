@@ -1,6 +1,6 @@
 
 
-To allow for more secure GitOps practices, secrets should never be stored in Git. Presently there’s various solutions which include External Secrets, Bitnami and for me, the most requested secrets manager recently has been HashiCorp Vault. The end goal is simple. Secrets stored in Vault which are able to be retrieved by OpenShift and injected in OpenShift. 
+To allow for more secure GitOps practices, secrets should never be stored in Git. Presently there’s various solutions to cover secret injection into OpenShift which include External Secrets, Bitnami  and what I've seen request often, HashiCorp Vault. The end goal is simple. Secrets stored in Vault which are able to be retrieved by OpenShift and injected in OpenShift. 
 
 
 There are various moving parts to achieve our end goal:
@@ -48,6 +48,7 @@ We will quickly walk through configuring Vault. This demo is done at the pod lev
 * Verify the secret exists
 * Create a policy for the secret(s)
 * Create an authentication role
+* In Openshift create a service account 
 
 **Enable Kubernetes Auth**
 ```
@@ -55,6 +56,7 @@ We will quickly walk through configuring Vault. This demo is done at the pod lev
 # vault auth enable kubernetes
 Success! Enabled kubernetes auth method at: kubernetes/
 ```
+**Write the Kubernetes Config**
 ```
 # vault write auth/kubernetes/config \
     token_reviewer_jwt="$(cat/var/run/secrets/kubernetes.io/serviceaccount/token)" \
@@ -62,8 +64,48 @@ Success! Enabled kubernetes auth method at: kubernetes/
     kubernetes_ca_cert=@/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
 Success! Data written to: auth/kubernetes/config
 ```
+**Create a secret**
+```
+oc rsh vault-0
+# vault kv put secret/vplugin/supersecret username="pmo" \
+    password="gopadres"
+```
+**Verify the secret exists**
+```
+# vault kv get secret/vplugin/supersecret
+====== Metadata ======
+Key              Value
+---              -----
+created_time     2021-05-02T21:55:39.118828443Z
+deletion_time    n/a
+destroyed        false
+version          2
 
-After exiting the Vault pod, we will create a service account and apply that configuration. 
+====== Data ======
+Key         Value
+---         -----
+password    gopadres
+username    pmo
+
+```
+**Create a policy for the secret**
+```
+#vault policy write webapp - <<EOF
+path "secret/data/vplugin/supersecret" {
+  capabilities = ["read"]
+}
+EOF
+```
+**Create an authentication role**
+```
+#vault write auth/kubernetes/role/vplugin \
+    bound_service_account_names=vplugin \
+    bound_service_account_namespaces=vplugindemo \
+    policies=vplugin \
+    ttl=24h
+```
+
+**Create a service account**
 ```
 ---
 apiVersion: v1
