@@ -192,6 +192,68 @@ stringData:
   password: <password>
 ```
 With Vault installed and ArgoCD installed and a secret manifest in Git, we next build an application in ArgoCD and provide our plugin values via environment variables: In the end, this will look like the example below,  which points to our Git Repo which houses a sample secret. It is important to not that the environment variables are prefixed with AVP, this is a requirement of the plugin when using environment variables.
+```
+project: default
+source:
+  repoURL: 'https://github.com/pbmoses/vplugin-demo.git'
+  path: .
+  targetRevision: HEAD
+  plugin:
+    name: argocd-vault-plugin
+    env:
+      - name: AVP_K8S_ROLE
+        value: vplugin
+      - name: AVP_TYPE
+        value: vault
+      - name: AVP_VAULT_ADDR
+        value: 'http://172.30.189.194:8200'
+      - name: AVP_AUTH_TYPE
+        value: k8s
+destination:
+  server: 'https://kubernetes.default.svc'
+syncPolicy: {}
+```
+
+Upon successful sync of your ArgoCD, you will see the secret !
+## Compare the Secrets!!
+To be sure we have what is expected, lets compare the secrets:
+
+*Secret on the cluster
+```
+[pmo@pmo-rhel ~]$ oc get secret example-secret -o yaml
+apiVersion: v1
+data:
+  password: Z29wYWRyZXM=
+  username: cG1v
+kind: Secret
+metadata:
+  annotations:
+    avp_path: secret/data/vplugin/supersecret
+```
+*Decode the secret
+```
+[pmo@pmo-rhel ~]$ echo 'Z29wYWRyZXM=' | base64 --decode
+gopadres
+```
+*review the secret in Git
+```
+kind: Secret
+apiVersion: v1
+metadata:
+  namespace: vplugin-demo
+  name: example-secret
+  annotations:
+    avp_path: "secret/data/vplugin/supersecret"
+type: Opaque
+stringData:
+  username: <username>
+  password: <password>
+```
+## Summary
+We’ve used various tools in this demo; OpenShift,Hashicorp Vault, IBM ArgoCD-Vault plugin and ArgoCD utilizing a custom image for the Repo server. Leveraging these tools together we have used a placeholder in a secret in Git, stored a secret in Vault and injected the secret into OpenShift. How cool is that?!?!
+
+
+
 
 
 
