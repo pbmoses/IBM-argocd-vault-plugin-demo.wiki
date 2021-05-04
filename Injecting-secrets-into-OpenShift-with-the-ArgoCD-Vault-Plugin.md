@@ -98,6 +98,8 @@ path "secret/data/vplugin/supersecret" {
 EOF
 ```
 **Create an authentication role**
+
+Note that you will need to create the SA in the namespace that you will install your ArgoCD instance. 
 ```
 #vault write auth/kubernetes/role/vplugin \
     bound_service_account_names=vplugin \
