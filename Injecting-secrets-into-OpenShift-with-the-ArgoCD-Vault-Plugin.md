@@ -267,7 +267,7 @@ stringData:
   password: <password>
 ```
 ## Summary
-We’ve used various tools in this demo; OpenShift,Hashicorp Vault, IBM ArgoCD-Vault plugin and ArgoCD utilizing a custom image for the Repo server. Leveraging these tools together we have used a placeholder in a secret in Git, stored a secret in Vault and injected the secret into OpenShift. How cool is that?!?!
+We’ve used various tools in this demo. Utilizing these tools together we have successfully implemented a placeholder inside of a secret in Git allowing us to protect our sensitive data and stored the actual secret in Vault the injected the secret into OpenShift. How cool is that?!?!
 
 
 
