@@ -189,5 +189,35 @@ Version: v1.0
 ...
 ```
 A reference of a working ArgoCD manifest with the previous customizations can be found here:
+
 [Argocd manifest](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/argocd_manifest_custom_repo.yml)
+
+With the ArgoCD instance installed, we can check that the plugin is indeed present:
+<insert image>
+
+* Out of scope of the demo but worthy to note is that you will need to have your ArgoCD RBAC properly setup as out of the box the default policy  is read only. Please see the ArgoCD RBAC info here:
+https://argoproj.github.io/argo-cd/operator-manual/rbac/
+
+Git Secret
+Create a secret in your Git repo. The magic that takes place here is the placeholder that allows the value from Vault to be utilized. Our <> represents the key in Vault. Taking a look at our secret in Git, we see the placeholders for the secrets that live in Vault:
+```
+kind: Secret
+apiVersion: v1
+metadata:
+  namespace: vplugin-demo
+  name: example-secret
+  annotations:
+    avp_path: "secret/data/vplugin/supersecret"
+type: Opaque
+stringData:
+  username: <username>
+  password: <password>
+```
+With Vault installed and ArgoCD installed and a secret manifest in Git, we next build an application in ArgoCD and provide our plugin values via environment variables: In the end, this will look like the example below,  which points to our Git Repo which houses a sample secret. It is important to not that the environment variables are  prefixed with AVP, this is a requirement of the plugin when using environment variables.
+
+
+
+
+
+
 
