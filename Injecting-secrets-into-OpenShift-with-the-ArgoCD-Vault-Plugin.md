@@ -151,7 +151,7 @@ repo:
     mountsatoken: true
     serviceaccount: webapp
 ```
-*The image will be thqt which was pushed in the previous steps
+*The image will be that which was pushed in the previous steps
 ```
 ...
 image: quay.io/pbmoses/pmo-argovault
@@ -215,7 +215,7 @@ syncPolicy: {}
 ```
 
 Upon successful sync of your ArgoCD, you will see the secret in ArgoCD!
-![Successful sync!](![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png))
+![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png))
 ## Compare the Secrets!!
 
 To be sure we have what is expected, lets compare the secrets:
@@ -238,6 +238,7 @@ metadata:
 gopadres
 ```
 **review the secret in Git**
+Note that your secret data is not present, only placeholders!
 ```
 kind: Secret
 apiVersion: v1
