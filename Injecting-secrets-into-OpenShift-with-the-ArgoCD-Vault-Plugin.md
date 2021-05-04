@@ -20,7 +20,7 @@ A full enterprise demo is out of the scope of this demo, I will utilize an dev/e
 We will use the Kubernetes authentication method for this demo. 
 https://github.com/IBM/argocd-vault-plugin
 
-**Podman 
+**Podman**
 
 https://podman.io/getting-started/installation 
 
