@@ -115,7 +115,7 @@ oc apply -f vplugin.yml
 At this point we should have Vault installed and configure and be ready to move to ArgoCD and the plugin!
 
 ## ArgoCD Installation and Configuration
-The Red Hat Gitops operator provides ArgoCD, We can install this from the Operator Hub! 
+The Red Hat GitOps operator provides ArgoCD, We can install this from the Operator Hub! 
 
 ![Operatorhub listing](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/operatorhub-listing.png)
 
