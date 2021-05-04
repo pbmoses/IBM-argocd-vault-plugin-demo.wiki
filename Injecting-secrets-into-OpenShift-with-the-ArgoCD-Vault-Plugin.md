@@ -20,13 +20,13 @@ A full enterprise demo is out of the scope of this demo, I will utilize an dev/e
 We will use the Kubernetes authentication method for this demo. 
 https://github.com/IBM/argocd-vault-plugin
 
-## Hashicorp Vault Installation and configuration
-
-We will install Vault via a Helm chart. We will be utilizing Kubernetes authentication over the other methods which are available.
-
 **Podman 
 
 https://podman.io/getting-started/installation 
+
+## Hashicorp Vault Installation and configuration
+
+We will install Vault via a Helm chart. We will be utilizing Kubernetes authentication over the other methods which are available.
 
 ```
 [pmo@pmo-rhel ~]$ oc new-project vault
