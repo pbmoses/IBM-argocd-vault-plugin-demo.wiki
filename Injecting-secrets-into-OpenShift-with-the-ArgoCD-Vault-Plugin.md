@@ -229,7 +229,8 @@ syncPolicy: {}
 
 Upon successful sync of your ArgoCD, you will see the secret in ArgoCD!
 
-![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png))
+![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png)
+
 ## Compare the Secrets!!
 
 To be sure we have what is expected, lets compare the secrets:
@@ -246,7 +247,7 @@ metadata:
   annotations:
     avp_path: secret/data/vplugin/supersecret
 ```
-**Decode the secret**
+**Decode the data**
 ```
 [pmo@pmo-rhel ~]$ echo 'Z29wYWRyZXM=' | base64 --decode
 gopadres
