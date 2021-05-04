@@ -128,3 +128,4 @@ spec:
 ```
 After applying the CatalogSource, we should see the Gitops operator available in the Operator Hub. You can now install this operator which will create the openshift-gitops namespace and install the needed tools. 
 
+![Operatorhub listing](https://github.com/pbmoses/vplugin-demo/blob/main/operatorhub-listing.png)
