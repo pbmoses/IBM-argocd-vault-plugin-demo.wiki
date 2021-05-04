@@ -107,20 +107,7 @@ oc apply -f vplugin.yml
 At this point we shoul dhave Vault installed and configure and be ready to move to ArgoCD and the plugin!
 
 ## ArgoCD Installation and Configuration
-The Red Hat Gitops operator provides ArgoCD, if you do not already have the resource present on your cluster, apply the following manifest:
-```
-apiVersion: operators.coreos.com/v1alpha1
-kind: CatalogSource
-metadata:
-  name: gitops-service-source
-  namespace: openshift-marketplace
-spec:
-  displayName: 'Gitops Service by Red Hat'
-  image: 'quay.io/redhat-developer/gitops-backend-operator-index:v0.0.1'
-  publisher: 'Red Hat Developer'
-  sourceType: grpc
-```
-After applying the CatalogSource, we should see the Gitops operator available in the Operator Hub. You can now install this operator which will create the openshift-gitops namespace and install the needed tools. 
+The Red Hat Gitops operator provides ArgoCD, We can install this from the Operator Hub! 
 
 ![Operatorhub listing](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/operatorhub-listing.png)
 
