@@ -183,7 +183,7 @@ Version: v1.0
 ```
 A reference of a working ArgoCD manifest with the previous customizations can be found here:
 
-[Argocd manifest](https://github.com/pbmoses/public/argocd_manifest_custom_repo.yml)
+[Argocd manifest](https://github.com/pbmoses/public/blob/main/argocd_manifest_custom_repo.yml)
 
 With the ArgoCD instance installed, we can check that the plugin is indeed present:
 ![Plugin Present!](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/installed_plugin.png)
