@@ -128,7 +128,7 @@ spec:
 ```
 After applying the CatalogSource, we should see the Gitops operator available in the Operator Hub. You can now install this operator which will create the openshift-gitops namespace and install the needed tools. 
 
-![Operatorhub listing](https://github.com/pbmoses/vplugin-demo/blob/main/operatorhub-listing.png)
+![Operatorhub listing](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/operatorhub-listing.png)
 
 With the GitOps operator installed, it’s time to build an ArgoCD instance. Out of the box Operator, the Vault plugin is not available to the operator. We can make this available in a couple of ways, an init container plus a volume mount or a custom image. I chose the latter for this demo as it will also give an idea of how to use alternate images for ArgoCD instances. 
 **Create a Dockerfile
