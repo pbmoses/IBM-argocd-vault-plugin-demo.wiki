@@ -112,7 +112,8 @@ The Red Hat Gitops operator provides ArgoCD, We can install this from the Operat
 ![Operatorhub listing](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/operatorhub-listing.png)
 
 With the GitOps operator installed, it’s time to build an ArgoCD instance. Out of the box Operator, the Vault plugin is not available to the operator. We can make this available in a couple of ways, an init container plus a volume mount or a custom image. I chose the latter for this demo as it will also give an idea of how to use alternate images for ArgoCD instances. 
-**Create a Dockerfile
+
+**Create a Dockerfile**
 ```
 FROM argoproj/argocd:latest
 # Switch to root for the ability to perform install
