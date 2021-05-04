@@ -178,6 +178,7 @@ With the ArgoCD instance installed, we can check that the plugin is indeed prese
 https://argoproj.github.io/argo-cd/operator-manual/rbac/
 
 **Git Secret**
+
 Create a secret in your Git repo. The magic that takes place here is the placeholder that allows the value from Vault to be utilized. Our <> represents the key in Vault. Taking a look at our secret in Git, we see the placeholders for the secrets that live in Vault:
 ```
 kind: Secret
