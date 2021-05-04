@@ -20,7 +20,7 @@ https://github.com/IBM/argocd-vault-plugin
 
 ## Hashicorp Vault Installation and configuration
 
-While logged into our OpenShift Cluster, we will install Vault via a Helm chart. My personal preference is operators via the Operator Hub however, the currently Vault release is a tad new, so I proceeded with the Helm chart. We will be utilizing kubernetes authentication over the other methods offered, Approle, Git and IBM. 
+We will install Vault via a Helm chart. We will be utilizing Kubernetes authentication over the other methods which are available. 
 
 ```
 [pmo@pmo-rhel ~]$ oc new-project vault
@@ -43,7 +43,7 @@ We will quickly walk through configuring Vault. This demo is done at the pod lev
 * Verify the secret exists
 * Create a policy for the secret(s)
 * Create an authentication role
-* In Openshift create a service account 
+* In Openshift, create a service account 
 
 **Enable Kubernetes Auth**
 ```
@@ -68,13 +68,7 @@ oc rsh vault-0
 **Verify the secret exists**
 ```
 # vault kv get secret/vplugin/supersecret
-====== Metadata ======
-Key              Value
----              -----
-created_time     2021-05-02T21:55:39.118828443Z
-deletion_time    n/a
-destroyed        false
-version          2
+...
 
 ====== Data ======
 Key         Value
