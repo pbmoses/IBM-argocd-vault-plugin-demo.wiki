@@ -188,5 +188,32 @@ Version: v1.0
         args: ["generate", "./"]
 ...
 ```
-
+```
+apiVersion: argoproj.io/v1alpha1
+kind: ArgoCD
+metadata:
+...
+spec:
+  configManagementPlugins: |-
+    - name: argocd-vault-plugin
+      generate:
+        command: ["argocd-vault-plugin"]
+        args: ["generate", "./"]
+  controller:
+    processors: {}
+  dex:
+    openShiftOAuth: true
+...
+  image: quay.io/pbmoses/pmo-argovault
+  initialSSHKnownHosts: {}
+  prometheus:
+...
+  repo:
+    mountsatoken: true
+    serviceaccount: vplugin
+..
+  tls:
+    ca: {}
+  version: latest
+```
 
