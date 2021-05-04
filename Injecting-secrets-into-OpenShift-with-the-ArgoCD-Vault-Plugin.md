@@ -22,6 +22,8 @@ https://github.com/IBM/argocd-vault-plugin
 
 **Podman**
 
+To build the custom container that we will use for our ArgoCD instance. 
+
 https://podman.io/getting-started/installation 
 
 ## Hashicorp Vault Installation and configuration
