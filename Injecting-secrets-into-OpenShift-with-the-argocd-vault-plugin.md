@@ -1,10 +1,8 @@
 
 
-To allow for more secure GitOps practices, secrets should never be stored in Git. Presently there’s various solutions to cover secret injection into OpenShift which include External Secrets, Bitnami  and what I've seen request often, HashiCorp Vault. The end goal is simple. Secrets stored in Vault which are able to be retrieved by OpenShift and injected in OpenShift. 
+To allow for more secure GitOps practices, secrets should never be stored in Git. Presently there’s various solutions to cover secret injection into OpenShift which include External Secrets, Bitnami  and what I've seen request often, HashiCorp Vault. The end goal is simple. Secrets stored in Vault which are able to be retrieved by OpenShift and injected in OpenShift. A how to and the toole reuired are laid out below. 
 
-
-There are various moving parts to achieve our end goal:
-
+## Required
 **A working OpenShift Cluster or equivalent**
 
 If this is not available, you can use Code Ready Containers from Red Hat to hone your skills.
@@ -23,7 +21,7 @@ A full enterprise demo is out of the scope of this demo, I will utilize an dev/e
 We will use the Kubernetes authentication method for this demo. 
 https://github.com/IBM/argocd-vault-plugin
 
-## **Hasicorp Vault**
+## Hashicorp Vault Installation and configuration
 
 While logged into our OpenShift Cluster, we will install Vault via a Helm chart. My personal preference is operators via the Operator Hub however, the currently Vault release is a tad new, so I proceeded with the Helm chart. We will be utilizing kubernetes authentication over the other methods offered, Approle, Git and IBM. 
 
