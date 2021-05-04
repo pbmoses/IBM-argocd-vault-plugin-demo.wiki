@@ -129,3 +129,64 @@ spec:
 After applying the CatalogSource, we should see the Gitops operator available in the Operator Hub. You can now install this operator which will create the openshift-gitops namespace and install the needed tools. 
 
 ![Operatorhub listing](https://github.com/pbmoses/vplugin-demo/blob/main/operatorhub-listing.png)
+
+With the GitOps operator installed, it’s time to build an ArgoCD instance. Out of the box Operator, the Vault plugin is not available to the operator. We can make this available in a couple of ways, an init container plus a volume mount or a custom image. I chose the latter for this demo as it will also give an idea of how to use alternate images for ArgoCD instances. 
+**Create a Dockerfile
+```
+FROM argoproj/argocd:latest
+# Switch to root for the ability to perform install
+USER root
+
+# Install tools needed for your repo-server to retrieve & decrypt secrets, render manifests
+# (e.g. curl, awscli, gpg, sops)
+RUN apt-get update && \
+    apt-get install -y \
+        curl \
+        awscli \
+        gpg && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+# Install the AVP plugin (as root so we can copy to /usr/local/bin)
+RUN curl -L -o argocd-vault-plugin https://github.com/IBM/argocd-vault-plugin/releases/download/v0.7.0/argocd-v
+ault-plugin_0.7.0_linux_amd64
+RUN chmod +x argocd-vault-plugin
+RUN mv argocd-vault-plugin /usr/local/bin
+
+# Switch back to non-root user
+USER argocd
+```
+**Build your image and push the image to your preferred image registry**
+```
+podman build -t pmo-argovault:v1.0 .
+podman push localhost/pmo-argovault:v1.0 quay.io/pbmoses/pmo-argovault:v1.0
+```
+After the image is built and pushed to the registry,we will need to build a new ArgoCD instance including our custom repo image. You can utilize the ArgoCD create GUI or apply a manifest you have available. There area few things to note which need to be included in your manifest:
+
+*Our repo will need “mountsatoken” present and the SA we created earlier
+```
+...
+repo:
+    mountsatoken: true
+    serviceaccount: webapp
+...
+```
+*The image will be thqt which was pushed in the previous steps
+```
+...
+image: quay.io/pbmoses/pmo-argovault
+Version: v1.0
+...
+```
+*Our config management plugin will need to be defined
+```
+...
+  configManagementPlugins: |-
+    - name: argocd-vault-plugin
+      generate:
+        command: ["argocd-vault-plugin"]
+        args: ["generate", "./"]
+...
+```
+
+
