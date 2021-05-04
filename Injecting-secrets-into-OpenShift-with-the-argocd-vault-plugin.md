@@ -113,6 +113,20 @@ metadata:
 ---
 oc apply -f vplugin.yml
 ```
+## ArgoCD Installation and Configuration
+The Red Hat Gitops operator provides ArgoCD, if you do not already have the resource present on your cluster, apply the following manifest:
+```
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: gitops-service-source
+  namespace: openshift-marketplace
+spec:
+  displayName: 'Gitops Service by Red Hat'
+  image: 'quay.io/redhat-developer/gitops-backend-operator-index:v0.0.1'
+  publisher: 'Red Hat Developer'
+  sourceType: grpc
+```
 
 
 
