@@ -169,14 +169,12 @@ After the image is built and pushed to the registry,we will need to build a new 
 repo:
     mountsatoken: true
     serviceaccount: webapp
-...
 ```
 *The image will be thqt which was pushed in the previous steps
 ```
 ...
 image: quay.io/pbmoses/pmo-argovault
 Version: v1.0
-...
 ```
 *Our config management plugin will need to be defined
 ```
@@ -186,7 +184,6 @@ Version: v1.0
       generate:
         command: ["argocd-vault-plugin"]
         args: ["generate", "./"]
-...
 ```
 A reference of a working ArgoCD manifest with the previous customizations can be found here:
 
