@@ -43,7 +43,7 @@ We will quickly walk through configuring Vault. This demo is done at the pod lev
 * Verify the secret exists
 * Create a policy for the secret(s)
 * Create an authentication role
-* In Openshift, create a service account 
+* In OpenShift, create a service account 
 
 **Enable Kubernetes Auth**
 ```
