@@ -39,7 +39,7 @@ We will install Vault via a Helm chart. We will be utilizing Kubernetes authenti
 [pmo@pmo-rhel ~]$ helm repo add hashicorp https://helm.releases.hashicorp.com
 [pmo@pmo-rhel ~]$ helm install vault hashicorp/vault --set \ "global.openshift=true" --set "server.dev.enabled=true"
 ```
-After allowing the install complete we should have a working dev setup of Vault:
+After allowing the install to complete we should have a working dev setup of Vault:
 
 ```
 [pmo@pmo-rhel ~]$ oc get pods
