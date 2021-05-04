@@ -104,7 +104,7 @@ metadata:
 ---
 oc apply -f vplugin.yml
 ```
-At this point we shoul dhave Vault installed and configure and be ready to move to ArgoCD and the plugin!
+At this point we should have Vault installed and configure and be ready to move to ArgoCD and the plugin!
 
 ## ArgoCD Installation and Configuration
 The Red Hat Gitops operator provides ArgoCD, We can install this from the Operator Hub! 
@@ -171,7 +171,8 @@ A reference of a working ArgoCD manifest with the previous customizations can be
 [Argocd manifest](https://github.com/pbmoses/public/argocd_manifest_custom_repo.yml)
 
 With the ArgoCD instance installed, we can check that the plugin is indeed present:
-![Plugin Present!](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png)
+![Plugin Present!](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/installed_plugin.png)
+
 * Out of scope of the demo but worthy to note is that you will need to have your ArgoCD RBAC properly setup as out of the box the default policy  is read only. Please see the ArgoCD RBAC info here:
 https://argoproj.github.io/argo-cd/operator-manual/rbac/
 
@@ -216,6 +217,7 @@ syncPolicy: {}
 Upon successful sync of your ArgoCD, you will see the secret in ArgoCD!
 ![Successful sync!](![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png))
 ## Compare the Secrets!!
+
 To be sure we have what is expected, lets compare the secrets:
 
 *Secret on the cluster
