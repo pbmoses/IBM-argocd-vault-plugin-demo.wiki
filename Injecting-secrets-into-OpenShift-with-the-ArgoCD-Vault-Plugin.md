@@ -1,4 +1,4 @@
-To allow for more secure GitOps practices, sensitive data should should never be stored in Git. This presents a bit of a conundrum for GitOps, we need the secrets in Git... but we do not want to store the sensitive date. We can, however, store the secrets in a tool such as Hashicorp Vault, then retrieve and inject this data into OpenShift! A detailed how to follow, utilizing the IBM/ArgoCD-Vault plugin with ArgoCO. Keep your hands and arms inside the vehicle, buckle up and hold on, this is going to be a fun ride... or demo!
+To allow for more secure GitOps practices, sensitive data should should never be stored in Git. This presents a bit of a conundrum for GitOps, we need the secrets in Git... but we do not want to store the sensitive date. We can, however, store the secrets in a tool such as Hashicorp Vault, then retrieve and inject this data into OpenShift! A detailed how to follows, utilizing the IBM/ArgoCD-Vault plugin with ArgoCO. Keep your hands and arms inside the vehicle, buckle up and hold on, this is going to be a fun ride... or demo!
 
 ## Required
 **A working OpenShift Cluster or equivalent**
@@ -38,7 +38,7 @@ vault-agent-injector-56d7d5d4fd-4wp5k       1/1     Running   0          22h
 
 We will quickly walk through configuring Vault. This demo is done at the pod level which is not recommended for anything outside of testing, this manner was chosen in order to quickly show a proof of concept. We will need to successfully complete the following 7 steps to have a functioning Vault environment:
 * Enable Kubernetes Auth
-* Write the kubernetes config to auth/kubernetes/config; your cluster host and port can be retrieved from `oc cluster-info`
+* Write the Kubernetes config to auth/kubernetes/config; your cluster info can be retrieved from `oc cluster-info`
 * Create a secret named supersecret consisting of a username and password
 * Verify the secret exists
 * Create a policy for the secret(s)
