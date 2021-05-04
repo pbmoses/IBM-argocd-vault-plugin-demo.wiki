@@ -171,12 +171,11 @@ A reference of a working ArgoCD manifest with the previous customizations can be
 [Argocd manifest](https://github.com/pbmoses/public/argocd_manifest_custom_repo.yml)
 
 With the ArgoCD instance installed, we can check that the plugin is indeed present:
-<insert image>
-
+![Plugin Present!](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png)
 * Out of scope of the demo but worthy to note is that you will need to have your ArgoCD RBAC properly setup as out of the box the default policy  is read only. Please see the ArgoCD RBAC info here:
 https://argoproj.github.io/argo-cd/operator-manual/rbac/
 
-Git Secret
+**Git Secret**
 Create a secret in your Git repo. The magic that takes place here is the placeholder that allows the value from Vault to be utilized. Our <> represents the key in Vault. Taking a look at our secret in Git, we see the placeholders for the secrets that live in Vault:
 ```
 kind: Secret
@@ -214,7 +213,8 @@ destination:
 syncPolicy: {}
 ```
 
-Upon successful sync of your ArgoCD, you will see the secret !
+Upon successful sync of your ArgoCD, you will see the secret in ArgoCD!
+![Successful sync!](![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png))
 ## Compare the Secrets!!
 To be sure we have what is expected, lets compare the secrets:
 
