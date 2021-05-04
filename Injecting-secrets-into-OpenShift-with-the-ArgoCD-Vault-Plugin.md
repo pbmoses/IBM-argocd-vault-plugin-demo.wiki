@@ -194,6 +194,7 @@ stringData:
   password: <password>
 ```
 **Build and Argo App**
+
 With Vault installed and ArgoCD installed and a secret manifest in Git, we next build an application in ArgoCD and provide our plugin values via environment variables: In the end, this will look like the example below,  which points to our Git Repo which houses a sample secret. It is important to not that the environment variables are prefixed with AVP, this is a requirement of the plugin when using environment variables.
 
 ```
@@ -219,6 +220,7 @@ syncPolicy: {}
 ```
 
 Upon successful sync of your ArgoCD, you will see the secret in ArgoCD!
+
 ![Successful sync](https://github.com/pbmoses/IBM-argocd-vault-plugin-demo/blob/main/images/successful_sync.png))
 ## Compare the Secrets!!
 
@@ -241,8 +243,7 @@ metadata:
 [pmo@pmo-rhel ~]$ echo 'Z29wYWRyZXM=' | base64 --decode
 gopadres
 ```
-**review the secret in Git**
-Note that your secret data is not present, only placeholders!
+**review the secret in Git. Note that your secret data is not present, only placeholders!!!!**
 ```
 kind: Secret
 apiVersion: v1
