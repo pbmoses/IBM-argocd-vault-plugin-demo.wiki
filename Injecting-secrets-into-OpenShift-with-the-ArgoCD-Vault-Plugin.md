@@ -208,7 +208,7 @@ With Vault installed and ArgoCD installed and a secret manifest in Git, we next 
 ```
 project: default
 source:
-  repoURL: 'https://github.com/pbmoses/vplugin-demo.git'
+  repoURL: 'https://github.com/pbmoses/IBM-argocd-vault-plugin-demo.git'
   path: .
   targetRevision: HEAD
   plugin:
