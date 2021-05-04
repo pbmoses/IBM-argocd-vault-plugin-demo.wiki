@@ -267,7 +267,7 @@ stringData:
   password: <password>
 ```
 ## Summary
-We’ve used various tools in this demo. Utilizing these tools together we have successfully implemented a placeholder inside of a secret in Git allowing us to protect our sensitive data and stored the actual secret in Vault the injected the secret into OpenShift. How cool is that?!?!
+We’ve used various tools in this demo. Utilizing these tools together we have successfully implemented a placeholder inside of a secret in Git allowing us to protect our sensitive data and store the actual secret in Vault, then injected the secret into OpenShift. How cool is that?!?!
 
 
 
